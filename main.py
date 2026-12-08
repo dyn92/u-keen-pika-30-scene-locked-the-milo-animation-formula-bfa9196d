@@ -37,15 +37,22 @@ FORMULA = (
 )
 
 OUTPUT_PATH = "/output/entry.txt"
+MAX_CHARS = 1000
+
+
+def validate(formula: str) -> str | None:
+    """Return an error message when the formula breaks the gate."""
+    if not 1 <= len(formula) <= MAX_CHARS:
+        return f"formula is {len(formula)} characters, must be 1-{MAX_CHARS}"
+    if formula != formula.strip() or not formula.strip():
+        return "formula must not be only whitespace"
+    return None
 
 
 def main() -> int:
-    if not 1 <= len(FORMULA) <= 1000:
-        print(f"formula is {len(FORMULA)} characters, must be 1-1000",
-              file=sys.stderr)
-        return 1
-    if FORMULA != FORMULA.strip() or not FORMULA.strip():
-        print("formula must not be only whitespace", file=sys.stderr)
+    error = validate(FORMULA)
+    if error is not None:
+        print(error, file=sys.stderr)
         return 1
 
     directory = os.path.dirname(OUTPUT_PATH)
